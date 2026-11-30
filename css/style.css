@@ -407,3 +407,38 @@ p {
         padding: 12px 14px; 
     }
 }
+
+/* Гарантии */
+.guarantees-page {
+    padding: 36px 0 48px;
+    background-color: var(--color-bg);
+}
+
+.guarantees-intro {
+    margin-top: 8px;
+    margin-bottom: 24px;
+    color: var(--color-muted);
+}
+
+.guarantee-box {
+    background: white;
+    padding: 18px 20px;
+    border-radius: 10px;
+    margin-bottom: 14px;
+}
+
+.guarantee-box h2 {
+    font-size: 18px;
+    margin-bottom: 8px;
+}
+
+.guarantee-box p {
+    color: var(--color-muted);
+    line-height: 1.5;
+}
+
+.guarantees-note {
+    margin-top: 16px;
+    font-size: 14px;
+    color: var(--color-dark);
+}
