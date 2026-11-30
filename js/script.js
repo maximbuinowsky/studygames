@@ -1,4 +1,4 @@
-//  Корзина и избранное (хранятся в localStorage) 
+// Корзина и избранное (хранятся в localStorage)
 function getList(key) {
     return JSON.parse(localStorage.getItem(key)) || [];
 }
@@ -8,12 +8,15 @@ function saveList(key, list) {
 }
 
 function updateCartCount() {
-    document.getElementById('cart-count').textContent = getList('cart').length;
+    const cartCount = document.getElementById('cart-count');
+    if (cartCount) {
+        cartCount.textContent = getList('cart').length;
+    }
 }
 
 function addToCart(id) {
     const cart = getList('cart');
-    cart.push(id);                       // пока просто запоминаем id игры
+    cart.push(id);
     saveList('cart', cart);
     updateCartCount();
 }
@@ -22,16 +25,18 @@ function toggleFavorite(id) {
     const favorites = getList('favorites');
     const index = favorites.indexOf(id);
     if (index === -1) {
-        favorites.push(id);              // не было в избранном — добавляем
+        favorites.push(id);
     } else {
-        favorites.splice(index, 1);      // было — убираем
+        favorites.splice(index, 1);
     }
     saveList('favorites', favorites);
 }
 
-//  Горячие предложения: карточки из GAMES 
+// Горячие предложения: карточки из GAMES
 function showHotGames() {
     const grid = document.getElementById('hot-grid');
+    if (!grid) return;
+
     const favorites = getList('favorites');
     let html = '';
 
@@ -55,42 +60,50 @@ function showHotGames() {
     grid.innerHTML = html;
 }
 
-// клики по кнопкам внутри сетки (один обработчик на всю сетку)
-document.getElementById('hot-grid').addEventListener('click', function (event) {
-    const add = event.target.dataset.add;
-    const heart = event.target.dataset.heart;
+const hotGrid = document.getElementById('hot-grid');
+if (hotGrid) {
+    hotGrid.addEventListener('click', function (event) {
+        const add = event.target.dataset.add;
+        const heart = event.target.dataset.heart;
 
-    if (add) {
-        addToCart(Number(add));
-    }
-    if (heart) {
-        toggleFavorite(Number(heart));
-        event.target.textContent = event.target.textContent === '♡' ? '♥' : '♡';
-    }
-});
+        if (add) {
+            addToCart(Number(add));
+        }
+        if (heart) {
+            toggleFavorite(Number(heart));
+            event.target.textContent = event.target.textContent === '♡' ? '♥' : '♡';
+        }
+    });
+}
 
-//  Бургер-меню 
-document.getElementById('burger').addEventListener('click', function () {
-    document.getElementById('main-nav').classList.toggle('open');
-});
+// Бургер-меню
+const burger = document.getElementById('burger');
+const mainNav = document.getElementById('main-nav');
+if (burger && mainNav) {
+    burger.addEventListener('click', function () {
+        mainNav.classList.toggle('open');
+    });
+}
 
-//  Поиск с подсказками 
+// Поиск с подсказками
 const searchInput = document.getElementById('search-input');
 const suggestions = document.getElementById('suggestions');
 
-searchInput.addEventListener('input', function () {
-    const text = searchInput.value.trim().toLowerCase();
-    suggestions.innerHTML = '';
-    if (text === '') return;
+if (searchInput && suggestions) {
+    searchInput.addEventListener('input', function () {
+        const text = searchInput.value.trim().toLowerCase();
+        suggestions.innerHTML = '';
+        if (text === '') return;
 
-    for (const game of GAMES) {
-        if (game.title.toLowerCase().includes(text)) {
-            suggestions.innerHTML +=
-                `<li><a href="catalog.html?q=${game.title}">${game.title}</a></li>`;
+        for (const game of GAMES) {
+            if (game.title.toLowerCase().includes(text)) {
+                suggestions.innerHTML +=
+                    `<li><a href="catalog.html?q=${game.title}">${game.title}</a></li>`;
+            }
         }
-    }
-});
+    });
+}
 
-//  Запуск 
+// Запуск
 updateCartCount();
 showHotGames();
