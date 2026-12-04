@@ -4,21 +4,75 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Корзина — Study Games</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/cart.css">
 </head>
 <body>
     <header class="site-header">
         <a class="logo" href="index.html">
-            <img src="preview(head).png" alt="Study Games — на главную" width="300" height="100">
+            <img src="img/preview(head).png" alt="Study Games — на главную" width="300" height="100">
         </a>
+
+        <input type="checkbox" id="burger-toggle" hidden>
+        <label class="burger" for="burger-toggle">☰</label>
+
+        <nav class="main-nav" id="main-nav">
+            <a href="index.html" aria-current="page">Главная</a>
+            <a href="catalog.html">Каталог</a>
+            <a href="guarantees.html">Гарантии</a>
+            <a href="login.html">Личный кабинет</a>
+            <a href="cart.html">Корзина</a>
+        </nav>
     </header>
 
     <main id="main">
         <section class="cart" aria-labelledby="cart-title">
             <div class="container">
                 <h1 id="cart-title">Ваша корзина</h1>
-                <p>Здесь будут отображаться выбранные товары.</p>
+                <p class="cart-note">Здесь будут отображаться выбранные товары.</p>
+
+                <div class="cart-list">
+                    <div class="cart-item">
+                        <div>
+                            <strong>Neon Drift</strong>
+                            <p class="meta">GOG</p>
+                        </div>
+                        <div class="cart-right">
+                            <span>1.99 $</span>
+                            <button type="button" class="remove-btn">Удалить</button>
+                        </div>
+                    </div>
+
+                    <div class="cart-item">
+                        <div>
+                            <strong>Elden Ring</strong>
+                            <p class="meta">Steam</p>
+                        </div>
+                        <div class="cart-right">
+                            <span>59.99 $</span>
+                            <button type="button" class="remove-btn">Удалить</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="cart-total">
+                    <p>Итого: <strong>61.98 $</strong></p>
+                    <button type="button" class="btn">Оформить заказ</button>
+                </div>
+
+                <p class="cart-back">
+                    <a href="index.html">← Продолжить покупки</a>
+                </p>
             </div>
         </section>
     </main>
+        <footer class="site-footer">
+        <div class="container footer__inner">
+            <p class="footer__note">
+                © 2026 Study Games — учебный проект. Не связан с Valve (Steam), GOG и Epic Games;
+                названия платформ используются только для обозначения того, где активируется ключ.
+            </p>
+        </div>
+    </footer>
 </body>
 </html>

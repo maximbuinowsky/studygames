@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Гарантии — Study Games</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&amp;family=Montserrat:wght@700;800&amp;display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+
+    <script src="js/script.js" defer></script>
+</head>
+<body>
+    <header class="site-header">
+        <a class="logo" href="index.html">
+            <img src="img/preview(head).png" alt="Study Games — на главную" width="300" height="100">
+        </a>
+
+        <button class="burger" id="burger" type="button"
+                aria-label="Открыть меню" aria-expanded="false" aria-controls="main-nav">☰</button>
+
+        <nav class="main-nav" id="main-nav">
+            <a href="index.html">Главная</a>
+            <a href="catalog.html">Каталог</a>
+            <a href="guarantees.html" aria-current="page">Гарантии</a>
+            <a href="login.html">Личный кабинет</a>
+            <a href="cart.html" class="cart-link">Корзина <span class="cart-count" id="cart-count">0</span></a>
+        </nav>
+    </header>
+
+    <main class="guarantees-page">
+        <div class="container">
+            <h1>Гарантии магазина</h1>
+            <p class="guarantees-intro">Коротко о том, как мы работаем с ключами и заказами в учебном проекте Study Games.</p>
+
+            <div class="guarantee-box">
+                <h2>1. Рабочие ключи</h2>
+                <p>Мы выдаём ключи для Steam, GOG и Epic Games. Перед отправкой проверяем формат и регион активации, чтобы вы сразу понимали, куда вводить код.</p>
+            </div>
+
+            <div class="guarantee-box">
+                <h2>2. Быстрая доставка</h2>
+                <p>После оформления заказа ключ сразу появляется в личном кабинете и на странице покупки — не нужно долго ждать письма.</p>
+            </div>
+
+            <div class="guarantee-box">
+                <h2>3. Что делать, если ключ не подошёл</h2>
+                <p>Если код не активируется из-за ошибки на нашей стороне, напишите в поддержку с номером заказа и скриншотом ошибки — мы разберёмся и заменим ключ или вернём средства.</p>
+            </div>
+
+            <p class="guarantees-note">Важно: если ключ уже активирован на аккаунте или игра просто не понравилась после активации, вернуть такой заказ обычно нельзя.</p>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer__inner">
+            <p class="footer__note">
+                © 2026 Study Games — учебный проект. Не связан с Valve (Steam), GOG и Epic Games;
+                названия платформ используются только для обозначения того, где активируется ключ.
+            </p>
+        </div>
+    </footer>
+</body>
+</html>

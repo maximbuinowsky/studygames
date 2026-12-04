@@ -4,7 +4,6 @@
     --color-primary: #6d4aff; /* основной фиолетовый акцент */
     --color-bg: #f4f5fa; /* общий цвет фона страницы */
     --color-muted: #5b6070; /* приглушенный серый для текста */
-    --color-danger: #c8323f; /* красный для иконок/ошибок */
 }
 
 /* Сброс стилей, чтобы рамки и отступы не ломали верстку */
@@ -52,58 +51,6 @@ p {
     width: auto; 
 }
 
-/* Поиск */
-.search {
-    flex: 1; 
-    max-width: 320px; 
-    position: relative; 
-}
-
-.search input {
-    width: 100%; 
-    padding: 9px 14px; 
-    border: 1px solid transparent; 
-    border-radius: 20px; 
-    background-color: rgba(255, 255, 255, 0.12); 
-    color: white;
-    font-size: 14px;
-}
-
-.search input::placeholder {
-    color: #c9c9d6; /* цвет текста-подсказки внутри поля */
-}
-
-.search input:focus {
-    outline: none;
-    border-color: #6d4aff; 
-    background-color: rgba(255, 255, 255, 0.18); 
-}
-
-/* Выпадающий список с подсказками при поиске */
-.suggestions {
-    position: absolute; 
-    top: 100%; 
-    left: 0; 
-    right: 0; 
-    z-index: 5; 
-    margin: 4px 0 0; 
-    padding: 0; 
-    list-style: none; 
-    background: white;
-    border-radius: 8px; 
-}
-
-.suggestions a {
-    display: block; 
-    padding: 8px 14px; 
-    color: var(--color-dark);
-    text-decoration: none; 
-}
-
-.suggestions a:hover {
-    background-color: var(--color-bg); 
-}
-
 /* Навигация в шапке */
 .main-nav {
     display: flex; 
@@ -129,19 +76,6 @@ p {
 /* Подсветка открытой страницы в меню */
 .main-nav a[aria-current="page"] {
     background-color: rgba(255, 255, 255, 0.22); 
-}
-
-/* Счетчик товаров возле корзины */
-.cart-count {
-    display: inline-block; 
-    min-width: 18px; 
-    padding: 1px 5px; 
-    margin-left: 4px; 
-    border-radius: 10px; 
-    background-color: #6d4aff;
-    color: white;
-    font-size: 12px;
-    text-align: center; 
 }
 
 /* Кнопка меню (бургер) для телефонов */
@@ -224,14 +158,6 @@ p {
     align-items: center; 
     justify-content: space-between; 
     margin: 8px 0; 
-}
-
-.heart {
-    border: none;
-    background: none; 
-    color: var(--color-danger);
-    font-size: 22px; 
-    cursor: pointer; 
 }
 
 /* Кнопка покупки */
@@ -320,14 +246,6 @@ p {
 }
 
 .footer__nav,
-.footer__social {
-    display: flex;
-    flex-wrap: wrap; 
-    gap: 8px 24px; 
-    margin: 0;
-    padding: 0;
-    list-style: none; 
-}
 
 .site-footer a {
     color: var(--color-dark);
@@ -379,12 +297,6 @@ p {
         display: block; 
     }
 
-    .search {
-        order: 3; 
-        flex-basis: 100%; 
-        max-width: none; 
-    }
-
     .main-nav {
         display: none;
         position: absolute; 
@@ -398,9 +310,9 @@ p {
         z-index: 10;
     }
 
-    .main-nav.open {
-        display: flex; 
-    }
+    #burger-toggle:checked ~ .main-nav {
+    display: flex;
+}
 
     .main-nav a {
         margin-left: 0; 
